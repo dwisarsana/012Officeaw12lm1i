@@ -10,7 +10,7 @@ class SettingsScreen extends ConsumerStatefulWidget {
 }
 
 class _SettingsScreenState extends ConsumerState<SettingsScreen> {
-  String _appearanceMode = 'Soft Neutral Workspace';
+  String _appearanceMode = 'Earthy Workspace';
   String _animationMode = 'Balanced';
   bool _hapticFeedback = true;
 
@@ -38,38 +38,38 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                   _buildSectionHeader('Appearance Mode'),
                   _buildListSection([
                     _buildSettingsRow(
-                      'Light Office',
-                      trailing: _appearanceMode == 'Light Office'
+                      'Bright Office',
+                      trailing: _appearanceMode == 'Bright Office'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
                               color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () =>
-                          setState(() => _appearanceMode = 'Light Office'),
+                          setState(() => _appearanceMode = 'Bright Office'),
                     ),
                     _buildSettingsRow(
-                      'Professional Dark',
-                      trailing: _appearanceMode == 'Professional Dark'
+                      'Cozy Dark',
+                      trailing: _appearanceMode == 'Cozy Dark'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
                               color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () =>
-                          setState(() => _appearanceMode = 'Professional Dark'),
+                          setState(() => _appearanceMode = 'Cozy Dark'),
                     ),
                     _buildSettingsRow(
-                      'Soft Neutral Workspace',
+                      'Earthy Workspace',
                       isLast: true,
-                      trailing: _appearanceMode == 'Soft Neutral Workspace'
+                      trailing: _appearanceMode == 'Earthy Workspace'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
                               color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () => setState(
-                        () => _appearanceMode = 'Soft Neutral Workspace',
+                        () => _appearanceMode = 'Earthy Workspace',
                       ),
                     ),
                   ]),

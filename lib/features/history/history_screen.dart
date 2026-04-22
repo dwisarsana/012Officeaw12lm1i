@@ -16,7 +16,7 @@ class HistoryScreen extends ConsumerWidget {
       MockData.defaultLastProject,
       WorkspaceDesign(
         id: 'hist_1',
-        title: 'Developer Cave Optimization',
+        title: 'Developer Corner Optimization',
         workspaceType: 'High-tech Workspace',
         efficiencyScore: 88,
         designStyle: 'Dark Mode Tech',
