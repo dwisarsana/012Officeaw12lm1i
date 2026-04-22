@@ -17,14 +17,14 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
   @override
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
-      backgroundColor: AppTheme.pearlWhite,
+      backgroundColor: AppTheme.cream,
       child: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
           const CupertinoSliverNavigationBar(
             largeTitle: Text('Workspace Control'),
             border: null,
-            backgroundColor: AppTheme.pearlWhite,
+            backgroundColor: AppTheme.cream,
           ),
           SliverToBoxAdapter(
             child: Padding(
@@ -42,7 +42,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: _appearanceMode == 'Light Office'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
-                              color: AppTheme.steelBlue,
+                              color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () =>
@@ -53,7 +53,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: _appearanceMode == 'Professional Dark'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
-                              color: AppTheme.steelBlue,
+                              color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () =>
@@ -65,7 +65,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: _appearanceMode == 'Soft Neutral Workspace'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
-                              color: AppTheme.steelBlue,
+                              color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () => setState(
@@ -83,7 +83,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: _animationMode == 'Subtle'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
-                              color: AppTheme.steelBlue,
+                              color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () => setState(() => _animationMode = 'Subtle'),
@@ -93,7 +93,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: _animationMode == 'Balanced'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
-                              color: AppTheme.steelBlue,
+                              color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () => setState(() => _animationMode = 'Balanced'),
@@ -104,7 +104,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       trailing: _animationMode == 'Dynamic'
                           ? const Icon(
                               CupertinoIcons.checkmark_alt,
-                              color: AppTheme.steelBlue,
+                              color: AppTheme.sageGreen,
                             )
                           : null,
                       onTap: () => setState(() => _animationMode = 'Dynamic'),
@@ -119,7 +119,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       isLast: true,
                       trailing: CupertinoSwitch(
                         value: _hapticFeedback,
-                        activeTrackColor: AppTheme.steelBlue,
+                        activeTrackColor: AppTheme.sageGreen,
                         onChanged: (value) =>
                             setState(() => _hapticFeedback = value),
                       ),
@@ -184,7 +184,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                       style: TextStyle(
                         fontFamily: '.SF Pro Display',
                         fontSize: 12,
-                        color: AppTheme.slateGray.withValues(alpha: 0.5),
+                        color: AppTheme.mochaBrown.withValues(alpha: 0.5),
                         height: 1.5,
                       ),
                     ),
@@ -209,7 +209,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           fontFamily: '.SF Pro Display',
           fontSize: 13,
           fontWeight: FontWeight.w600,
-          color: AppTheme.slateGray.withValues(alpha: 0.5),
+          color: AppTheme.mochaBrown.withValues(alpha: 0.5),
           letterSpacing: 0.5,
         ),
       ),
@@ -240,7 +240,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
           border: isLast
               ? null
               : Border(
-                  bottom: BorderSide(color: AppTheme.softGraphite, width: 0.5),
+                  bottom: BorderSide(color: AppTheme.softBeige, width: 0.5),
                 ),
         ),
         child: Row(
@@ -251,7 +251,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
               style: const TextStyle(
                 fontFamily: '.SF Pro Display',
                 fontSize: 16,
-                color: AppTheme.deepCharcoal,
+                color: AppTheme.espresso,
               ),
             ),
             if (trailing != null) trailing,

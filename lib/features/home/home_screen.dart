@@ -11,14 +11,14 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return CupertinoPageScaffold(
-      backgroundColor: AppTheme.pearlWhite,
+      backgroundColor: AppTheme.cream,
       child: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
           const CupertinoSliverNavigationBar(
             largeTitle: Text('Workspace Studio'),
             border: null,
-            backgroundColor: AppTheme.pearlWhite,
+            backgroundColor: AppTheme.cream,
           ),
           SliverToBoxAdapter(
             child: Padding(
@@ -32,7 +32,7 @@ class HomeScreen extends ConsumerWidget {
                     style: TextStyle(
                       fontFamily: '.SF Pro Display',
                       fontSize: 18,
-                      color: AppTheme.slateGray.withValues(alpha: 0.7),
+                      color: AppTheme.mochaBrown.withValues(alpha: 0.7),
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -47,7 +47,7 @@ class HomeScreen extends ConsumerWidget {
                       fontFamily: '.SF Pro Display',
                       fontSize: 22,
                       fontWeight: FontWeight.w600,
-                      color: AppTheme.deepCharcoal,
+                      color: AppTheme.espresso,
                       letterSpacing: -0.4,
                     ),
                   ),
@@ -88,7 +88,7 @@ class _LastProjectCard extends ConsumerWidget {
                   fontFamily: '.SF Pro Display',
                   fontSize: 14,
                   fontWeight: FontWeight.w600,
-                  color: AppTheme.steelBlue,
+                  color: AppTheme.sageGreen,
                   letterSpacing: 0.5,
                 ),
               ),
@@ -98,7 +98,7 @@ class _LastProjectCard extends ConsumerWidget {
                   vertical: 4,
                 ),
                 decoration: BoxDecoration(
-                  color: AppTheme.pearlWhite,
+                  color: AppTheme.cream,
                   borderRadius: BorderRadius.circular(12),
                 ),
                 child: Text(
@@ -107,7 +107,7 @@ class _LastProjectCard extends ConsumerWidget {
                     fontFamily: '.SF Pro Display',
                     fontSize: 12,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.deepCharcoal,
+                    color: AppTheme.espresso,
                   ),
                 ),
               ),
@@ -120,7 +120,7 @@ class _LastProjectCard extends ConsumerWidget {
               fontFamily: '.SF Pro Display',
               fontSize: 24,
               fontWeight: FontWeight.w700,
-              color: AppTheme.deepCharcoal,
+              color: AppTheme.espresso,
               letterSpacing: -0.5,
             ),
           ),
@@ -130,14 +130,14 @@ class _LastProjectCard extends ConsumerWidget {
             style: TextStyle(
               fontFamily: '.SF Pro Display',
               fontSize: 15,
-              color: AppTheme.slateGray.withValues(alpha: 0.8),
+              color: AppTheme.mochaBrown.withValues(alpha: 0.8),
             ),
           ),
           const SizedBox(height: 24),
           SizedBox(
             width: double.infinity,
             child: CupertinoButton(
-              color: AppTheme.deepCharcoal,
+              color: AppTheme.espresso,
               borderRadius: BorderRadius.circular(16),
               padding: const EdgeInsets.symmetric(vertical: 16),
               onPressed: () {
@@ -149,7 +149,7 @@ class _LastProjectCard extends ConsumerWidget {
                   fontFamily: '.SF Pro Display',
                   fontWeight: FontWeight.w600,
                   fontSize: 16,
-                  color: AppTheme.pearlWhite,
+                  color: AppTheme.cream,
                 ),
               ),
             ),
@@ -181,7 +181,7 @@ class _QuickActionsRow extends StatelessWidget {
                 children: [
                   Icon(
                     CupertinoIcons.add_circled,
-                    color: AppTheme.steelBlue,
+                    color: AppTheme.sageGreen,
                     size: 20,
                   ),
                   const SizedBox(width: 8),
@@ -191,7 +191,7 @@ class _QuickActionsRow extends StatelessWidget {
                       fontFamily: '.SF Pro Display',
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: AppTheme.deepCharcoal,
+                      color: AppTheme.espresso,
                     ),
                   ),
                 ],
@@ -214,7 +214,7 @@ class _QuickActionsRow extends StatelessWidget {
                 children: [
                   Icon(
                     CupertinoIcons.time,
-                    color: AppTheme.slateGray,
+                    color: AppTheme.mochaBrown,
                     size: 20,
                   ),
                   const SizedBox(width: 8),
@@ -224,7 +224,7 @@ class _QuickActionsRow extends StatelessWidget {
                       fontFamily: '.SF Pro Display',
                       fontSize: 14,
                       fontWeight: FontWeight.w600,
-                      color: AppTheme.deepCharcoal,
+                      color: AppTheme.espresso,
                     ),
                   ),
                 ],
@@ -286,12 +286,12 @@ class _InspirationCard extends StatelessWidget {
           children: [
             // Placeholder for image
             Container(
-              color: AppTheme.slateGray.withValues(alpha: 0.1),
+              color: AppTheme.mochaBrown.withValues(alpha: 0.1),
               child: Center(
                 child: Icon(
                   CupertinoIcons.photo,
                   size: 40,
-                  color: AppTheme.slateGray.withValues(alpha: 0.3),
+                  color: AppTheme.mochaBrown.withValues(alpha: 0.3),
                 ),
               ),
             ),
@@ -318,7 +318,7 @@ class _InspirationCard extends StatelessWidget {
                       fontFamily: '.SF Pro Display',
                       fontSize: 15,
                       fontWeight: FontWeight.w600,
-                      color: AppTheme.pearlWhite,
+                      color: AppTheme.cream,
                       height: 1.2,
                     ),
                     maxLines: 2,
@@ -330,7 +330,7 @@ class _InspirationCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: '.SF Pro Display',
                       fontSize: 12,
-                      color: AppTheme.pearlWhite.withValues(alpha: 0.7),
+                      color: AppTheme.cream.withValues(alpha: 0.7),
                     ),
                     maxLines: 1,
                     overflow: TextOverflow.ellipsis,

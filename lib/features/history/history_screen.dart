@@ -41,14 +41,14 @@ class HistoryScreen extends ConsumerWidget {
     ];
 
     return CupertinoPageScaffold(
-      backgroundColor: AppTheme.pearlWhite,
+      backgroundColor: AppTheme.cream,
       child: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
           const CupertinoSliverNavigationBar(
             largeTitle: Text('Workspace Archive'),
             border: null,
-            backgroundColor: AppTheme.pearlWhite,
+            backgroundColor: AppTheme.cream,
             trailing: _FilterButton(),
           ),
           if (history.isEmpty)
@@ -59,7 +59,7 @@ class HistoryScreen extends ConsumerWidget {
                   style: TextStyle(
                     fontFamily: '.SF Pro Display',
                     fontSize: 16,
-                    color: AppTheme.slateGray,
+                    color: AppTheme.mochaBrown,
                   ),
                 ),
               ),
@@ -134,7 +134,7 @@ class _FilterButton extends StatelessWidget {
       },
       child: const Icon(
         CupertinoIcons.slider_horizontal_3,
-        color: AppTheme.steelBlue,
+        color: AppTheme.sageGreen,
       ),
     );
   }
@@ -157,11 +157,11 @@ class _HistoryCard extends StatelessWidget {
             width: 100,
             height: 100,
             decoration: BoxDecoration(
-              color: AppTheme.slateGray.withValues(alpha: 0.1),
+              color: AppTheme.mochaBrown.withValues(alpha: 0.1),
             ),
             child: Icon(
               CupertinoIcons.photo,
-              color: AppTheme.slateGray.withValues(alpha: 0.3),
+              color: AppTheme.mochaBrown.withValues(alpha: 0.3),
               size: 32,
             ),
           ),
@@ -183,7 +183,7 @@ class _HistoryCard extends StatelessWidget {
                             fontFamily: '.SF Pro Display',
                             fontSize: 16,
                             fontWeight: FontWeight.w600,
-                            color: AppTheme.deepCharcoal,
+                            color: AppTheme.espresso,
                             letterSpacing: -0.2,
                           ),
                           maxLines: 1,
@@ -196,7 +196,7 @@ class _HistoryCard extends StatelessWidget {
                           vertical: 4,
                         ),
                         decoration: BoxDecoration(
-                          color: AppTheme.steelBlue.withValues(alpha: 0.1),
+                          color: AppTheme.sageGreen.withValues(alpha: 0.1),
                           borderRadius: BorderRadius.circular(8),
                         ),
                         child: Text(
@@ -205,7 +205,7 @@ class _HistoryCard extends StatelessWidget {
                             fontFamily: '.SF Pro Display',
                             fontSize: 12,
                             fontWeight: FontWeight.w700,
-                            color: AppTheme.steelBlue,
+                            color: AppTheme.sageGreen,
                           ),
                         ),
                       ),
@@ -217,7 +217,7 @@ class _HistoryCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: '.SF Pro Display',
                       fontSize: 14,
-                      color: AppTheme.slateGray.withValues(alpha: 0.8),
+                      color: AppTheme.mochaBrown.withValues(alpha: 0.8),
                     ),
                   ),
                   const SizedBox(height: 8),
@@ -226,7 +226,7 @@ class _HistoryCard extends StatelessWidget {
                     style: TextStyle(
                       fontFamily: '.SF Pro Display',
                       fontSize: 12,
-                      color: AppTheme.slateGray.withValues(alpha: 0.5),
+                      color: AppTheme.mochaBrown.withValues(alpha: 0.5),
                     ),
                   ),
                 ],

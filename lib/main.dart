@@ -66,8 +66,8 @@ class _MainNavigationState extends State<MainNavigation> {
           });
         },
         backgroundColor: AppTheme.glassWhite.withValues(alpha: 0.8),
-        activeColor: AppTheme.steelBlue,
-        inactiveColor: AppTheme.slateGray.withValues(alpha: 0.5),
+        activeColor: AppTheme.sageGreen,
+        inactiveColor: AppTheme.mochaBrown.withValues(alpha: 0.5),
         items: const [
           BottomNavigationBarItem(
             icon: Icon(CupertinoIcons.home),

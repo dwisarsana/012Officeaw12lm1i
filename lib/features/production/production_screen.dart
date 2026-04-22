@@ -14,9 +14,15 @@ class ProductionScreen extends ConsumerStatefulWidget {
 class _ProductionScreenState extends ConsumerState<ProductionScreen> {
   File? _image;
   bool _isOptimizing = false;
-  double _lightLevel = 50;
-  double _minimalismLevel = 50;
   String _selectedFunction = 'Deep Focus Work';
+  String _selectedLighting = 'Natural';
+  String _selectedLayout = 'Open';
+  String _selectedMaterialFinish = 'Rustic';
+  String _selectedShelfType = 'Wooden';
+  String _selectedStorageContainer = 'Baskets';
+
+  // Set for multiple additional elements
+  final Set<String> _selectedAdditionalElements = {'Organizers'};
   int _currentStep = 0; // 0: Upload, 1: Configure, 2: Reveal
 
   final _picker = ImagePicker();
@@ -50,7 +56,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
   @override
   Widget build(BuildContext context) {
     return CupertinoPageScaffold(
-      backgroundColor: AppTheme.pearlWhite,
+      backgroundColor: AppTheme.cream,
       navigationBar: const CupertinoNavigationBar(
         middle: Text('Workspace Studio'),
         border: null,
@@ -71,11 +77,17 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                     const SizedBox(height: 32),
                     _buildWorkspaceFunction(),
                     const SizedBox(height: 32),
-                    _buildLightingControls(),
+                    _buildShelfTypes(),
                     const SizedBox(height: 32),
-                    _buildEnvironmentControls(),
+                    _buildStorageContainers(),
                     const SizedBox(height: 32),
-                    _buildFurnitureStudio(),
+                    _buildLightingTypes(),
+                    const SizedBox(height: 32),
+                    _buildLayouts(),
+                    const SizedBox(height: 32),
+                    _buildMaterialFinishes(),
+                    const SizedBox(height: 32),
+                    _buildAdditionalElements(),
                     const SizedBox(height: 48),
                     _buildOptimizeButton(),
                   ],
@@ -103,13 +115,13 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
         width: double.infinity,
         height: 240,
         decoration: AppTheme.cardDecoration.copyWith(
-          color: _image == null ? AppTheme.softGraphite : null,
+          color: _image == null ? AppTheme.softBeige : null,
           image: _image != null
               ? DecorationImage(
                   image: FileImage(_image!),
                   fit: BoxFit.cover,
                   colorFilter: ColorFilter.mode(
-                    AppTheme.deepCharcoal.withValues(alpha: 0.2),
+                    AppTheme.espresso.withValues(alpha: 0.2),
                     BlendMode.darken,
                   ),
                 )
@@ -123,7 +135,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                   Icon(
                     CupertinoIcons.camera_viewfinder,
                     size: 48,
-                    color: AppTheme.slateGray.withValues(alpha: 0.5),
+                    color: AppTheme.mochaBrown.withValues(alpha: 0.5),
                   ),
                   const SizedBox(height: 16),
                   Text(
@@ -132,7 +144,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                       fontFamily: '.SF Pro Display',
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
-                      color: AppTheme.slateGray,
+                      color: AppTheme.mochaBrown,
                     ),
                   ),
                 ],
@@ -143,7 +155,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                   Container(
                     decoration: BoxDecoration(
                       border: Border.all(
-                        color: AppTheme.steelBlue.withValues(alpha: 0.3),
+                        color: AppTheme.sageGreen.withValues(alpha: 0.3),
                         width: 2,
                       ),
                       borderRadius: BorderRadius.circular(28),
@@ -166,7 +178,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                           Icon(
                             CupertinoIcons.photo_on_rectangle,
                             size: 16,
-                            color: AppTheme.deepCharcoal,
+                            color: AppTheme.espresso,
                           ),
                           const SizedBox(width: 8),
                           Text(
@@ -175,7 +187,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                               fontFamily: '.SF Pro Display',
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
-                              color: AppTheme.deepCharcoal,
+                              color: AppTheme.espresso,
                             ),
                           ),
                         ],
@@ -236,103 +248,279 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
             onValueChanged: (value) {
               if (value != null) setState(() => _selectedFunction = value);
             },
-            backgroundColor: AppTheme.softGraphite,
-            thumbColor: AppTheme.pearlWhite,
+            backgroundColor: AppTheme.softBeige,
+            thumbColor: AppTheme.cream,
           ),
         ),
       ],
     );
   }
 
-  Widget _buildLightingControls() {
+  Widget _buildShelfTypes() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _buildSectionTitle('Lighting Optimization'),
-            Text(
-              '${_lightLevel.toInt()}%',
-              style: TextStyle(
-                fontFamily: '.SF Pro Display',
-                fontSize: 14,
-                color: AppTheme.steelBlue,
-                fontWeight: FontWeight.w600,
+        _buildSectionTitle('Shelf Type'),
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: CupertinoSlidingSegmentedControl<String>(
+            groupValue: _selectedShelfType,
+            children: const {
+              'Wooden': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Wooden',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            Icon(
-              CupertinoIcons.sun_min,
-              color: AppTheme.slateGray.withValues(alpha: 0.5),
-            ),
-            Expanded(
-              child: CupertinoSlider(
-                value: _lightLevel,
-                min: 0,
-                max: 100,
-                activeColor: AppTheme.steelBlue,
-                onChanged: (value) => setState(() => _lightLevel = value),
+              'Metal': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Metal',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-            ),
-            Icon(CupertinoIcons.sun_max_fill, color: AppTheme.slateGray),
-          ],
+              'Glass': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Glass',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            },
+            onValueChanged: (value) {
+              if (value != null) setState(() => _selectedShelfType = value);
+            },
+            backgroundColor: AppTheme.softBeige,
+            thumbColor: AppTheme.cream,
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildEnvironmentControls() {
+  Widget _buildStorageContainers() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            _buildSectionTitle('Minimalism Level'),
-            Text(
-              '${_minimalismLevel.toInt()}%',
-              style: TextStyle(
-                fontFamily: '.SF Pro Display',
-                fontSize: 14,
-                color: AppTheme.steelBlue,
-                fontWeight: FontWeight.w600,
+        _buildSectionTitle('Storage Containers'),
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: CupertinoSlidingSegmentedControl<String>(
+            groupValue: _selectedStorageContainer,
+            children: const {
+              'Jars': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Jars',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-            ),
-          ],
-        ),
-        const SizedBox(height: 8),
-        Row(
-          children: [
-            Icon(
-              CupertinoIcons.circle_grid_3x3_fill,
-              color: AppTheme.slateGray.withValues(alpha: 0.5),
-            ),
-            Expanded(
-              child: CupertinoSlider(
-                value: _minimalismLevel,
-                min: 0,
-                max: 100,
-                activeColor: AppTheme.steelBlue,
-                onChanged: (value) => setState(() => _minimalismLevel = value),
+              'Baskets': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Baskets',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
               ),
-            ),
-            Icon(CupertinoIcons.circle, color: AppTheme.slateGray),
-          ],
+              'Bins': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Bins',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            },
+            onValueChanged: (value) {
+              if (value != null)
+                setState(() => _selectedStorageContainer = value);
+            },
+            backgroundColor: AppTheme.softBeige,
+            thumbColor: AppTheme.cream,
+          ),
         ),
       ],
     );
   }
 
-  Widget _buildFurnitureStudio() {
+  Widget _buildLightingTypes() {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        _buildSectionTitle('Furniture & Equipment'),
+        _buildSectionTitle('Lighting Type'),
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: CupertinoSlidingSegmentedControl<String>(
+            groupValue: _selectedLighting,
+            children: const {
+              'Natural': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Natural',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              'LED': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'LED',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            },
+            onValueChanged: (value) {
+              if (value != null) setState(() => _selectedLighting = value);
+            },
+            backgroundColor: AppTheme.softBeige,
+            thumbColor: AppTheme.cream,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildLayouts() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSectionTitle('Layout'),
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: CupertinoSlidingSegmentedControl<String>(
+            groupValue: _selectedLayout,
+            children: const {
+              'Open': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Open',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              'Enclosed': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Enclosed',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              'Tiered': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Tiered',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            },
+            onValueChanged: (value) {
+              if (value != null) setState(() => _selectedLayout = value);
+            },
+            backgroundColor: AppTheme.softBeige,
+            thumbColor: AppTheme.cream,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildMaterialFinishes() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSectionTitle('Material Finish'),
+        const SizedBox(height: 16),
+        SizedBox(
+          width: double.infinity,
+          child: CupertinoSlidingSegmentedControl<String>(
+            groupValue: _selectedMaterialFinish,
+            children: const {
+              'Rustic': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Rustic',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+              'Modern': Padding(
+                padding: EdgeInsets.symmetric(vertical: 12),
+                child: Text(
+                  'Modern',
+                  style: TextStyle(
+                    fontSize: 13,
+                    fontFamily: '.SF Pro Display',
+                    fontWeight: FontWeight.w600,
+                  ),
+                ),
+              ),
+            },
+            onValueChanged: (value) {
+              if (value != null)
+                setState(() => _selectedMaterialFinish = value);
+            },
+            backgroundColor: AppTheme.softBeige,
+            thumbColor: AppTheme.cream,
+          ),
+        ),
+      ],
+    );
+  }
+
+  Widget _buildAdditionalElements() {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _buildSectionTitle('Additional Elements'),
         const SizedBox(height: 16),
         SizedBox(
           height: 120,
@@ -341,24 +529,57 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
             physics: const BouncingScrollPhysics(),
             clipBehavior: Clip.none,
             children: [
-              _buildFurnitureItem('Standing Desk', CupertinoIcons.table, true),
-              const SizedBox(width: 16),
-              _buildFurnitureItem(
-                'Ergonomic Chair',
-                CupertinoIcons.person_alt,
-                false,
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    if (_selectedAdditionalElements.contains('Labels')) {
+                      _selectedAdditionalElements.remove('Labels');
+                    } else {
+                      _selectedAdditionalElements.add('Labels');
+                    }
+                  });
+                },
+                child: _buildFurnitureItem(
+                  'Labels',
+                  CupertinoIcons.tag,
+                  _selectedAdditionalElements.contains('Labels'),
+                ),
               ),
               const SizedBox(width: 16),
-              _buildFurnitureItem(
-                'Ultrawide Monitor',
-                CupertinoIcons.desktopcomputer,
-                true,
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    if (_selectedAdditionalElements.contains('Organizers')) {
+                      _selectedAdditionalElements.remove('Organizers');
+                    } else {
+                      _selectedAdditionalElements.add('Organizers');
+                    }
+                  });
+                },
+                child: _buildFurnitureItem(
+                  'Organizers',
+                  CupertinoIcons.tray,
+                  _selectedAdditionalElements.contains('Organizers'),
+                ),
               ),
               const SizedBox(width: 16),
-              _buildFurnitureItem(
-                'Hidden Storage',
-                CupertinoIcons.archivebox,
-                false,
+              GestureDetector(
+                onTap: () {
+                  setState(() {
+                    if (_selectedAdditionalElements.contains(
+                      'Decorative Accents',
+                    )) {
+                      _selectedAdditionalElements.remove('Decorative Accents');
+                    } else {
+                      _selectedAdditionalElements.add('Decorative Accents');
+                    }
+                  });
+                },
+                child: _buildFurnitureItem(
+                  'Decorative Accents',
+                  CupertinoIcons.sparkles,
+                  _selectedAdditionalElements.contains('Decorative Accents'),
+                ),
               ),
             ],
           ),
@@ -371,12 +592,12 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
     return Container(
       width: 100,
       decoration: BoxDecoration(
-        color: isSelected ? AppTheme.steelBlue : AppTheme.softGraphite,
+        color: isSelected ? AppTheme.sageGreen : AppTheme.softBeige,
         borderRadius: BorderRadius.circular(20),
         boxShadow: isSelected
             ? [
                 BoxShadow(
-                  color: AppTheme.steelBlue.withValues(alpha: 0.3),
+                  color: AppTheme.sageGreen.withValues(alpha: 0.3),
                   blurRadius: 10,
                   offset: const Offset(0, 4),
                 ),
@@ -390,7 +611,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           Icon(
             icon,
             size: 32,
-            color: isSelected ? AppTheme.pearlWhite : AppTheme.slateGray,
+            color: isSelected ? AppTheme.cream : AppTheme.mochaBrown,
           ),
           const SizedBox(height: 12),
           Text(
@@ -400,7 +621,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
               fontFamily: '.SF Pro Display',
               fontSize: 12,
               fontWeight: FontWeight.w600,
-              color: isSelected ? AppTheme.pearlWhite : AppTheme.deepCharcoal,
+              color: isSelected ? AppTheme.cream : AppTheme.espresso,
               height: 1.2,
             ),
           ),
@@ -413,14 +634,14 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
     return SizedBox(
       width: double.infinity,
       child: CupertinoButton(
-        color: AppTheme.deepCharcoal,
+        color: AppTheme.espresso,
         borderRadius: BorderRadius.circular(16),
         padding: const EdgeInsets.symmetric(vertical: 20),
         onPressed: _currentStep == 1 ? _runOptimization : null,
         child: Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Icon(CupertinoIcons.wand_stars, color: AppTheme.pearlWhite),
+            Icon(CupertinoIcons.wand_stars, color: AppTheme.cream),
             const SizedBox(width: 12),
             const Text(
               'Optimize Workspace',
@@ -428,7 +649,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 fontFamily: '.SF Pro Display',
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
-                color: AppTheme.pearlWhite,
+                color: AppTheme.cream,
                 letterSpacing: 0.5,
               ),
             ),
@@ -453,7 +674,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
               height: 120,
               decoration: BoxDecoration(
                 shape: BoxShape.circle,
-                border: Border.all(color: AppTheme.steelBlue, width: 8),
+                border: Border.all(color: AppTheme.sageGreen, width: 8),
               ),
               child: Center(
                 child: Text(
@@ -462,7 +683,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                     fontFamily: '.SF Pro Display',
                     fontSize: 48,
                     fontWeight: FontWeight.w700,
-                    color: AppTheme.deepCharcoal,
+                    color: AppTheme.espresso,
                   ),
                 ),
               ),
@@ -478,7 +699,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           SizedBox(
             width: double.infinity,
             child: CupertinoButton(
-              color: AppTheme.steelBlue,
+              color: AppTheme.sageGreen,
               borderRadius: BorderRadius.circular(16),
               onPressed: () {
                 // Save and reset
@@ -509,7 +730,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 style: TextStyle(
                   fontFamily: '.SF Pro Display',
                   fontWeight: FontWeight.w600,
-                  color: AppTheme.pearlWhite,
+                  color: AppTheme.cream,
                 ),
               ),
             ),
@@ -528,7 +749,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           style: TextStyle(
             fontFamily: '.SF Pro Display',
             fontSize: 15,
-            color: AppTheme.slateGray,
+            color: AppTheme.mochaBrown,
           ),
         ),
         Text(
@@ -537,7 +758,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
             fontFamily: '.SF Pro Display',
             fontSize: 15,
             fontWeight: FontWeight.w600,
-            color: AppTheme.deepCharcoal,
+            color: AppTheme.espresso,
           ),
         ),
       ],
@@ -551,7 +772,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
         fontFamily: '.SF Pro Display',
         fontSize: 13,
         fontWeight: FontWeight.w700,
-        color: AppTheme.slateGray.withValues(alpha: 0.7),
+        color: AppTheme.mochaBrown.withValues(alpha: 0.7),
         letterSpacing: 1.2,
       ),
     );
@@ -559,15 +780,12 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
 
   Widget _buildOptimizationOverlay() {
     return Container(
-      color: AppTheme.deepCharcoal.withValues(alpha: 0.9),
+      color: AppTheme.espresso.withValues(alpha: 0.9),
       child: Center(
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            const CupertinoActivityIndicator(
-              radius: 20,
-              color: AppTheme.pearlWhite,
-            ),
+            const CupertinoActivityIndicator(radius: 20, color: AppTheme.cream),
             const SizedBox(height: 32),
             Text(
               'Optimizing your workspace...',
@@ -575,7 +793,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 fontFamily: '.SF Pro Display',
                 fontSize: 20,
                 fontWeight: FontWeight.w600,
-                color: AppTheme.pearlWhite,
+                color: AppTheme.cream,
                 letterSpacing: 0.5,
               ),
             ),
@@ -586,7 +804,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
               style: TextStyle(
                 fontFamily: '.SF Pro Display',
                 fontSize: 14,
-                color: AppTheme.pearlWhite.withValues(alpha: 0.6),
+                color: AppTheme.cream.withValues(alpha: 0.6),
                 height: 1.5,
               ),
             ),
