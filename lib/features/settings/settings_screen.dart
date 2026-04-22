@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class SettingsScreen extends ConsumerStatefulWidget {
   const SettingsScreen({super.key});
@@ -68,9 +69,8 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                               color: AppTheme.sageGreen,
                             )
                           : null,
-                      onTap: () => setState(
-                        () => _appearanceMode = 'Earthy Workspace',
-                      ),
+                      onTap: () =>
+                          setState(() => _appearanceMode = 'Earthy Workspace'),
                     ),
                   ]),
 
@@ -143,18 +143,18 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                         showCupertinoDialog(
                           context: context,
                           builder: (context) => CupertinoAlertDialog(
-                            title: const Text('Reset All Data?'),
-                            content: const Text(
+                            title: Text('Reset All Data?'),
+                            content: Text(
                               'This will clear all your workspace designs and settings. This action cannot be undone.',
                             ),
                             actions: [
                               CupertinoDialogAction(
-                                child: const Text('Cancel'),
+                                child: Text('Cancel'),
                                 onPressed: () => Navigator.pop(context),
                               ),
                               CupertinoDialogAction(
                                 isDestructiveAction: true,
-                                child: const Text('Reset'),
+                                child: Text('Reset'),
                                 onPressed: () {
                                   Navigator.pop(context);
                                   // Call shared prefs reset
@@ -164,10 +164,9 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                           ),
                         );
                       },
-                      child: const Text(
+                      child: Text(
                         'Reset All Data',
-                        style: TextStyle(
-                          fontFamily: '.SF Pro Display',
+                        style: GoogleFonts.inter(
                           color: AppTheme.errorRed,
                           fontWeight: FontWeight.w600,
                         ),
@@ -181,8 +180,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
                     child: Text(
                       'Office Room AI\nIntelligent Workspace Design Studio\nVersion 1.0.0',
                       textAlign: TextAlign.center,
-                      style: TextStyle(
-                        fontFamily: '.SF Pro Display',
+                      style: GoogleFonts.inter(
                         fontSize: 12,
                         color: AppTheme.mochaBrown.withValues(alpha: 0.5),
                         height: 1.5,
@@ -205,8 +203,7 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
       padding: const EdgeInsets.only(left: 16, bottom: 8),
       child: Text(
         title.toUpperCase(),
-        style: TextStyle(
-          fontFamily: '.SF Pro Display',
+        style: GoogleFonts.inter(
           fontSize: 13,
           fontWeight: FontWeight.w600,
           color: AppTheme.mochaBrown.withValues(alpha: 0.5),
@@ -230,32 +227,69 @@ class _SettingsScreenState extends ConsumerState<SettingsScreen> {
     VoidCallback? onTap,
     bool isLast = false,
   }) {
-    return CupertinoButton(
-      padding: EdgeInsets.zero,
-      onPressed: onTap,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
-        decoration: BoxDecoration(
-          color: CupertinoColors.white,
-          border: isLast
-              ? null
-              : Border(
-                  bottom: BorderSide(color: AppTheme.softBeige, width: 0.5),
+    return _SettingsRow(
+      title: title,
+      trailing: trailing,
+      onTap: onTap,
+      isLast: isLast,
+    );
+  }
+}
+
+class _SettingsRow extends StatefulWidget {
+  final String title;
+  final Widget? trailing;
+  final VoidCallback? onTap;
+  final bool isLast;
+
+  const _SettingsRow({
+    required this.title,
+    this.trailing,
+    this.onTap,
+    this.isLast = false,
+  });
+
+  @override
+  State<_SettingsRow> createState() => _SettingsRowState();
+}
+
+class _SettingsRowState extends State<_SettingsRow> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _isHovered = true),
+      onTapUp: (_) => setState(() => _isHovered = false),
+      onTapCancel: () => setState(() => _isHovered = false),
+      onTap: widget.onTap,
+      child: AnimatedContainer(
+        duration: const Duration(milliseconds: 150),
+        color: _isHovered
+            ? AppTheme.softBeige.withValues(alpha: 0.5)
+            : CupertinoColors.white,
+        child: Container(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 16),
+          decoration: BoxDecoration(
+            border: widget.isLast
+                ? null
+                : const Border(
+                    bottom: BorderSide(color: AppTheme.softBeige, width: 0.5),
+                  ),
+          ),
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                widget.title,
+                style: GoogleFonts.inter(
+                  fontSize: 16,
+                  color: AppTheme.espresso,
                 ),
-        ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-            Text(
-              title,
-              style: const TextStyle(
-                fontFamily: '.SF Pro Display',
-                fontSize: 16,
-                color: AppTheme.espresso,
               ),
-            ),
-            if (trailing != null) trailing,
-          ],
+              if (widget.trailing != null) widget.trailing!,
+            ],
+          ),
         ),
       ),
     );

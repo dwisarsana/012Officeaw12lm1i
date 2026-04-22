@@ -2,6 +2,8 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:image_picker/image_picker.dart';
 import 'dart:io';
+import 'dart:ui';
+import 'package:google_fonts/google_fonts.dart';
 import '../../core/theme/app_theme.dart';
 
 class ProductionScreen extends ConsumerStatefulWidget {
@@ -65,41 +67,108 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
       child: Stack(
         children: [
           SafeArea(
-            child: SingleChildScrollView(
-              physics: const BouncingScrollPhysics(),
-              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  _buildUploadSection(),
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                if (constraints.maxWidth >= 800) {
+                  return Row(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Expanded(
+                        flex: 1,
+                        child: SingleChildScrollView(
+                          physics: const BouncingScrollPhysics(),
+                          padding: const EdgeInsets.all(24),
+                          child: Column(
+                            children: [
+                              _buildUploadSection(),
+                              if (_currentStep == 2) ...[
+                                const SizedBox(height: 32),
+                                _buildFinalReview(),
+                              ],
+                            ],
+                          ),
+                        ),
+                      ),
+                      if (_currentStep >= 1)
+                        Expanded(
+                          flex: 1,
+                          child: Container(
+                            decoration: const BoxDecoration(
+                              border: Border(
+                                left: BorderSide(
+                                  color: AppTheme.softBeige,
+                                  width: 1,
+                                ),
+                              ),
+                            ),
+                            child: SingleChildScrollView(
+                              physics: const BouncingScrollPhysics(),
+                              padding: const EdgeInsets.all(24),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  _buildWorkspaceFunction(),
+                                  const SizedBox(height: 32),
+                                  _buildShelfTypes(),
+                                  const SizedBox(height: 32),
+                                  _buildStorageContainers(),
+                                  const SizedBox(height: 32),
+                                  _buildLightingTypes(),
+                                  const SizedBox(height: 32),
+                                  _buildLayouts(),
+                                  const SizedBox(height: 32),
+                                  _buildMaterialFinishes(),
+                                  const SizedBox(height: 32),
+                                  _buildAdditionalElements(),
+                                  const SizedBox(height: 48),
+                                  _buildOptimizeButton(),
+                                  const SizedBox(height: 120),
+                                ],
+                              ),
+                            ),
+                          ),
+                        ),
+                    ],
+                  );
+                }
 
-                  if (_currentStep >= 1) ...[
-                    const SizedBox(height: 32),
-                    _buildWorkspaceFunction(),
-                    const SizedBox(height: 32),
-                    _buildShelfTypes(),
-                    const SizedBox(height: 32),
-                    _buildStorageContainers(),
-                    const SizedBox(height: 32),
-                    _buildLightingTypes(),
-                    const SizedBox(height: 32),
-                    _buildLayouts(),
-                    const SizedBox(height: 32),
-                    _buildMaterialFinishes(),
-                    const SizedBox(height: 32),
-                    _buildAdditionalElements(),
-                    const SizedBox(height: 48),
-                    _buildOptimizeButton(),
-                  ],
-
-                  if (_currentStep == 2) ...[
-                    const SizedBox(height: 32),
-                    _buildFinalReview(),
-                  ],
-
-                  const SizedBox(height: 120), // Bottom padding
-                ],
-              ),
+                return SingleChildScrollView(
+                  physics: const BouncingScrollPhysics(),
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 24,
+                    vertical: 16,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      _buildUploadSection(),
+                      if (_currentStep >= 1) ...[
+                        const SizedBox(height: 32),
+                        _buildWorkspaceFunction(),
+                        const SizedBox(height: 32),
+                        _buildShelfTypes(),
+                        const SizedBox(height: 32),
+                        _buildStorageContainers(),
+                        const SizedBox(height: 32),
+                        _buildLightingTypes(),
+                        const SizedBox(height: 32),
+                        _buildLayouts(),
+                        const SizedBox(height: 32),
+                        _buildMaterialFinishes(),
+                        const SizedBox(height: 32),
+                        _buildAdditionalElements(),
+                        const SizedBox(height: 48),
+                        _buildOptimizeButton(),
+                      ],
+                      if (_currentStep == 2) ...[
+                        const SizedBox(height: 32),
+                        _buildFinalReview(),
+                      ],
+                      const SizedBox(height: 120),
+                    ],
+                  ),
+                );
+              },
             ),
           ),
           if (_isOptimizing) _buildOptimizationOverlay(),
@@ -140,8 +209,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                   const SizedBox(height: 16),
                   Text(
                     'Upload Your Office Space',
-                    style: TextStyle(
-                      fontFamily: '.SF Pro Display',
+                    style: GoogleFonts.inter(
                       fontSize: 18,
                       fontWeight: FontWeight.w600,
                       color: AppTheme.mochaBrown,
@@ -183,8 +251,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                           const SizedBox(width: 8),
                           Text(
                             'Change Photo',
-                            style: TextStyle(
-                              fontFamily: '.SF Pro Display',
+                            style: GoogleFonts.inter(
                               fontSize: 12,
                               fontWeight: FontWeight.w600,
                               color: AppTheme.espresso,
@@ -210,14 +277,14 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           width: double.infinity,
           child: CupertinoSlidingSegmentedControl<String>(
             groupValue: _selectedFunction,
-            children: const {
+            children: {
               'Deep Focus Work': Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Focus',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -226,9 +293,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Executive',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -237,9 +304,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Creative',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -266,14 +333,14 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           width: double.infinity,
           child: CupertinoSlidingSegmentedControl<String>(
             groupValue: _selectedShelfType,
-            children: const {
+            children: {
               'Wooden': Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Wooden',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -282,9 +349,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Metal',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -293,9 +360,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Glass',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -322,14 +389,14 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           width: double.infinity,
           child: CupertinoSlidingSegmentedControl<String>(
             groupValue: _selectedStorageContainer,
-            children: const {
+            children: {
               'Jars': Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Jars',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -338,9 +405,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Baskets',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -349,9 +416,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Bins',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -379,14 +446,14 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           width: double.infinity,
           child: CupertinoSlidingSegmentedControl<String>(
             groupValue: _selectedLighting,
-            children: const {
+            children: {
               'Natural': Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Natural',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -395,9 +462,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'LED',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -424,14 +491,14 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           width: double.infinity,
           child: CupertinoSlidingSegmentedControl<String>(
             groupValue: _selectedLayout,
-            children: const {
+            children: {
               'Open': Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Open',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -440,9 +507,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Enclosed',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -451,9 +518,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Tiered',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -480,14 +547,14 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           width: double.infinity,
           child: CupertinoSlidingSegmentedControl<String>(
             groupValue: _selectedMaterialFinish,
-            children: const {
+            children: {
               'Rustic': Padding(
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Rustic',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -496,9 +563,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                 padding: EdgeInsets.symmetric(vertical: 12),
                 child: Text(
                   'Modern',
-                  style: TextStyle(
+                  style: GoogleFonts.inter(
                     fontSize: 13,
-                    fontFamily: '.SF Pro Display',
+
                     fontWeight: FontWeight.w600,
                   ),
                 ),
@@ -617,8 +684,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           Text(
             title,
             textAlign: TextAlign.center,
-            style: TextStyle(
-              fontFamily: '.SF Pro Display',
+            style: GoogleFonts.inter(
               fontSize: 12,
               fontWeight: FontWeight.w600,
               color: isSelected ? AppTheme.cream : AppTheme.espresso,
@@ -643,10 +709,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
           children: [
             Icon(CupertinoIcons.wand_stars, color: AppTheme.cream),
             const SizedBox(width: 12),
-            const Text(
+            Text(
               'Optimize Workspace',
-              style: TextStyle(
-                fontFamily: '.SF Pro Display',
+              style: GoogleFonts.inter(
                 fontWeight: FontWeight.w600,
                 fontSize: 16,
                 color: AppTheme.cream,
@@ -679,8 +744,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
               child: Center(
                 child: Text(
                   '94',
-                  style: TextStyle(
-                    fontFamily: '.SF Pro Display',
+                  style: GoogleFonts.inter(
                     fontSize: 48,
                     fontWeight: FontWeight.w700,
                     color: AppTheme.espresso,
@@ -725,10 +789,9 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
                   ),
                 );
               },
-              child: const Text(
+              child: Text(
                 'Save Workspace Design',
-                style: TextStyle(
-                  fontFamily: '.SF Pro Display',
+                style: GoogleFonts.inter(
                   fontWeight: FontWeight.w600,
                   color: AppTheme.cream,
                 ),
@@ -746,16 +809,11 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
       children: [
         Text(
           label,
-          style: TextStyle(
-            fontFamily: '.SF Pro Display',
-            fontSize: 15,
-            color: AppTheme.mochaBrown,
-          ),
+          style: GoogleFonts.inter(fontSize: 15, color: AppTheme.mochaBrown),
         ),
         Text(
           '$score/100',
-          style: TextStyle(
-            fontFamily: '.SF Pro Display',
+          style: GoogleFonts.inter(
             fontSize: 15,
             fontWeight: FontWeight.w600,
             color: AppTheme.espresso,
@@ -768,8 +826,7 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
   Widget _buildSectionTitle(String title) {
     return Text(
       title.toUpperCase(),
-      style: TextStyle(
-        fontFamily: '.SF Pro Display',
+      style: GoogleFonts.inter(
         fontSize: 13,
         fontWeight: FontWeight.w700,
         color: AppTheme.mochaBrown.withValues(alpha: 0.7),
@@ -779,36 +836,117 @@ class _ProductionScreenState extends ConsumerState<ProductionScreen> {
   }
 
   Widget _buildOptimizationOverlay() {
-    return Container(
-      color: AppTheme.espresso.withValues(alpha: 0.9),
-      child: Center(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            const CupertinoActivityIndicator(radius: 20, color: AppTheme.cream),
-            const SizedBox(height: 32),
-            Text(
-              'Optimizing your workspace...',
-              style: TextStyle(
-                fontFamily: '.SF Pro Display',
-                fontSize: 20,
-                fontWeight: FontWeight.w600,
-                color: AppTheme.cream,
-                letterSpacing: 0.5,
-              ),
+    return TweenAnimationBuilder<double>(
+      tween: Tween(begin: 0.0, end: 1.0),
+      duration: const Duration(milliseconds: 300),
+      builder: (context, value, child) {
+        return Opacity(opacity: value, child: child);
+      },
+      child: Container(
+        color: AppTheme.espresso.withValues(alpha: 0.5),
+        child: BackdropFilter(
+          filter: ImageFilter.blur(sigmaX: 8.0, sigmaY: 8.0),
+          child: Center(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                const CupertinoActivityIndicator(
+                  radius: 20,
+                  color: AppTheme.cream,
+                ),
+                const SizedBox(height: 32),
+                Text(
+                  'Optimizing your workspace...',
+                  style: GoogleFonts.inter(
+                    fontSize: 20,
+                    fontWeight: FontWeight.w600,
+                    color: AppTheme.cream,
+                    letterSpacing: 0.5,
+                  ),
+                ),
+                const SizedBox(height: 16),
+                Text(
+                  'Aligning desk position\nActivating lighting models\nCalculating ergonomic flow',
+                  textAlign: TextAlign.center,
+                  style: GoogleFonts.inter(
+                    fontSize: 14,
+                    color: AppTheme.cream.withValues(alpha: 0.6),
+                    height: 1.5,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(height: 16),
-            Text(
-              'Aligning desk position\nActivating lighting models\nCalculating ergonomic flow',
-              textAlign: TextAlign.center,
-              style: TextStyle(
-                fontFamily: '.SF Pro Display',
-                fontSize: 14,
-                color: AppTheme.cream.withValues(alpha: 0.6),
-                height: 1.5,
+          ),
+        ),
+      ),
+    );
+  }
+}
+
+class _FurnitureItemButton extends StatefulWidget {
+  final String title;
+  final IconData icon;
+  final bool isSelected;
+
+  const _FurnitureItemButton({
+    required this.title,
+    required this.icon,
+    required this.isSelected,
+  });
+
+  @override
+  State<_FurnitureItemButton> createState() => _FurnitureItemButtonState();
+}
+
+class _FurnitureItemButtonState extends State<_FurnitureItemButton> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _isHovered = true),
+      onTapUp: (_) => setState(() => _isHovered = false),
+      onTapCancel: () => setState(() => _isHovered = false),
+      child: AnimatedScale(
+        scale: _isHovered ? 0.95 : 1.0,
+        duration: const Duration(milliseconds: 150),
+        child: Container(
+          width: 100,
+          decoration: BoxDecoration(
+            color: widget.isSelected ? AppTheme.sageGreen : AppTheme.softBeige,
+            borderRadius: BorderRadius.circular(20),
+            boxShadow: widget.isSelected
+                ? [
+                    BoxShadow(
+                      color: AppTheme.sageGreen.withValues(alpha: 0.3),
+                      blurRadius: 10,
+                      offset: const Offset(0, 4),
+                    ),
+                  ]
+                : null,
+          ),
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(
+                widget.icon,
+                size: 32,
+                color: widget.isSelected ? AppTheme.cream : AppTheme.mochaBrown,
               ),
-            ),
-          ],
+              const SizedBox(height: 12),
+              Text(
+                widget.title,
+                textAlign: TextAlign.center,
+                style: GoogleFonts.inter(
+                  fontSize: 12,
+                  fontWeight: FontWeight.w600,
+                  color: widget.isSelected ? AppTheme.cream : AppTheme.espresso,
+                  height: 1.2,
+                ),
+              ),
+            ],
+          ),
         ),
       ),
     );

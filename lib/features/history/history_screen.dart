@@ -5,6 +5,7 @@ import '../../mock/mock_data.dart';
 import '../../models/workspace_design.dart';
 
 import 'package:intl/intl.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HistoryScreen extends ConsumerWidget {
   const HistoryScreen({super.key});
@@ -52,12 +53,11 @@ class HistoryScreen extends ConsumerWidget {
             trailing: _FilterButton(),
           ),
           if (history.isEmpty)
-            const SliverFillRemaining(
+            SliverFillRemaining(
               child: Center(
                 child: Text(
                   'No saved workspaces yet.',
-                  style: TextStyle(
-                    fontFamily: '.SF Pro Display',
+                  style: GoogleFonts.inter(
                     fontSize: 16,
                     color: AppTheme.mochaBrown,
                   ),
@@ -101,25 +101,25 @@ class _FilterButton extends StatelessWidget {
         showCupertinoModalPopup(
           context: context,
           builder: (BuildContext context) => CupertinoActionSheet(
-            title: const Text('Filter Workspaces'),
+            title: Text('Filter Workspaces'),
             actions: <CupertinoActionSheetAction>[
               CupertinoActionSheetAction(
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text('Most Recent'),
+                child: Text('Most Recent'),
               ),
               CupertinoActionSheetAction(
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text('Highest Productivity'),
+                child: Text('Highest Productivity'),
               ),
               CupertinoActionSheetAction(
                 onPressed: () {
                   Navigator.pop(context);
                 },
-                child: const Text('Workspace Type'),
+                child: Text('Workspace Type'),
               ),
             ],
             cancelButton: CupertinoActionSheetAction(
@@ -127,7 +127,7 @@ class _FilterButton extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text('Cancel'),
+              child: Text('Cancel'),
             ),
           ),
         );
@@ -140,100 +140,118 @@ class _FilterButton extends StatelessWidget {
   }
 }
 
-class _HistoryCard extends StatelessWidget {
+class _HistoryCard extends StatefulWidget {
   final WorkspaceDesign design;
 
   const _HistoryCard({required this.design});
 
   @override
+  State<_HistoryCard> createState() => _HistoryCardState();
+}
+
+class _HistoryCardState extends State<_HistoryCard> {
+  bool _isHovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: AppTheme.cardDecoration,
-      clipBehavior: Clip.antiAlias,
-      child: Row(
-        children: [
-          // Thumbnail Placeholder
-          Container(
-            width: 100,
-            height: 100,
-            decoration: BoxDecoration(
-              color: AppTheme.mochaBrown.withValues(alpha: 0.1),
-            ),
-            child: Icon(
-              CupertinoIcons.photo,
-              color: AppTheme.mochaBrown.withValues(alpha: 0.3),
-              size: 32,
-            ),
-          ),
-          // Content
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _isHovered = true),
+      onTapUp: (_) => setState(() => _isHovered = false),
+      onTapCancel: () => setState(() => _isHovered = false),
+      onTap: () {
+        // Open history detail
+      },
+      child: AnimatedScale(
+        scale: _isHovered ? 0.98 : 1.0,
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeInOut,
+        child: Container(
+          decoration: AppTheme.cardDecoration,
+          clipBehavior: Clip.antiAlias,
+          child: Row(
+            children: [
+              // Thumbnail Placeholder
+              Container(
+                width: 100,
+                height: 100,
+                decoration: BoxDecoration(
+                  color: AppTheme.mochaBrown.withValues(alpha: 0.1),
+                ),
+                child: Icon(
+                  CupertinoIcons.photo,
+                  color: AppTheme.mochaBrown.withValues(alpha: 0.3),
+                  size: 32,
+                ),
+              ),
+              // Content
+              Expanded(
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisAlignment: MainAxisAlignment.center,
                     children: [
-                      Expanded(
-                        child: Text(
-                          design.title,
-                          style: const TextStyle(
-                            fontFamily: '.SF Pro Display',
-                            fontSize: 16,
-                            fontWeight: FontWeight.w600,
-                            color: AppTheme.espresso,
-                            letterSpacing: -0.2,
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              widget.design.title,
+                              style: GoogleFonts.inter(
+                                fontSize: 16,
+                                fontWeight: FontWeight.w600,
+                                color: AppTheme.espresso,
+                                letterSpacing: -0.2,
+                              ),
+                              maxLines: 1,
+                              overflow: TextOverflow.ellipsis,
+                            ),
                           ),
-                          maxLines: 1,
-                          overflow: TextOverflow.ellipsis,
+                          Container(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 4,
+                            ),
+                            decoration: BoxDecoration(
+                              color: AppTheme.sageGreen.withValues(alpha: 0.1),
+                              borderRadius: BorderRadius.circular(8),
+                            ),
+                            child: Text(
+                              '${widget.design.efficiencyScore}',
+                              style: GoogleFonts.inter(
+                                fontSize: 12,
+                                fontWeight: FontWeight.w700,
+                                color: AppTheme.sageGreen,
+                              ),
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(height: 4),
+                      Text(
+                        widget.design.workspaceType,
+                        style: GoogleFonts.inter(
+                          fontSize: 14,
+                          color: AppTheme.mochaBrown.withValues(alpha: 0.8),
                         ),
                       ),
-                      Container(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 8,
-                          vertical: 4,
-                        ),
-                        decoration: BoxDecoration(
-                          color: AppTheme.sageGreen.withValues(alpha: 0.1),
-                          borderRadius: BorderRadius.circular(8),
-                        ),
-                        child: Text(
-                          '${design.efficiencyScore}',
-                          style: const TextStyle(
-                            fontFamily: '.SF Pro Display',
-                            fontSize: 12,
-                            fontWeight: FontWeight.w700,
-                            color: AppTheme.sageGreen,
-                          ),
+                      const SizedBox(height: 8),
+                      Text(
+                        DateFormat(
+                          'MMM d, yyyy',
+                        ).format(widget.design.lastModified),
+                        style: GoogleFonts.inter(
+                          fontSize: 12,
+                          color: AppTheme.mochaBrown.withValues(alpha: 0.5),
                         ),
                       ),
                     ],
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    design.workspaceType,
-                    style: TextStyle(
-                      fontFamily: '.SF Pro Display',
-                      fontSize: 14,
-                      color: AppTheme.mochaBrown.withValues(alpha: 0.8),
-                    ),
-                  ),
-                  const SizedBox(height: 8),
-                  Text(
-                    DateFormat('MMM d, yyyy').format(design.lastModified),
-                    style: TextStyle(
-                      fontFamily: '.SF Pro Display',
-                      fontSize: 12,
-                      color: AppTheme.mochaBrown.withValues(alpha: 0.5),
-                    ),
-                  ),
-                ],
+                ),
               ),
-            ),
+            ],
           ),
-        ],
+        ),
       ),
     );
   }
