@@ -1,9 +1,11 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../../core/theme/app_theme.dart';
+import '../../core/theme/glass_container.dart';
 import '../../mock/mock_data.dart';
 
 import '../../models/workspace_design.dart';
+import 'package:google_fonts/google_fonts.dart';
 
 class HomeScreen extends ConsumerWidget {
   const HomeScreen({super.key});
@@ -11,14 +13,14 @@ class HomeScreen extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     return CupertinoPageScaffold(
-      backgroundColor: AppTheme.pearlWhite,
+      backgroundColor: AppTheme.cream,
       child: CustomScrollView(
         physics: const BouncingScrollPhysics(),
         slivers: [
           const CupertinoSliverNavigationBar(
             largeTitle: Text('Workspace Studio'),
             border: null,
-            backgroundColor: AppTheme.pearlWhite,
+            backgroundColor: AppTheme.cream,
           ),
           SliverToBoxAdapter(
             child: Padding(
@@ -29,10 +31,9 @@ class HomeScreen extends ConsumerWidget {
                   const SizedBox(height: 8),
                   Text(
                     'Design a smarter office.',
-                    style: TextStyle(
-                      fontFamily: '.SF Pro Display',
+                    style: GoogleFonts.inter(
                       fontSize: 18,
-                      color: AppTheme.slateGray.withValues(alpha: 0.7),
+                      color: AppTheme.mochaBrown.withValues(alpha: 0.7),
                       letterSpacing: -0.2,
                     ),
                   ),
@@ -43,11 +44,10 @@ class HomeScreen extends ConsumerWidget {
                   const SizedBox(height: 40),
                   Text(
                     'Workspace Inspiration',
-                    style: TextStyle(
-                      fontFamily: '.SF Pro Display',
+                    style: GoogleFonts.inter(
                       fontSize: 22,
                       fontWeight: FontWeight.w600,
-                      color: AppTheme.deepCharcoal,
+                      color: AppTheme.espresso,
                       letterSpacing: -0.4,
                     ),
                   ),
@@ -64,97 +64,111 @@ class HomeScreen extends ConsumerWidget {
   }
 }
 
-class _LastProjectCard extends ConsumerWidget {
+class _LastProjectCard extends ConsumerStatefulWidget {
   const _LastProjectCard();
 
   @override
-  Widget build(BuildContext context, WidgetRef ref) {
+  ConsumerState<_LastProjectCard> createState() => _LastProjectCardState();
+}
+
+class _LastProjectCardState extends ConsumerState<_LastProjectCard> {
+  bool _isHovered = false;
+
+  @override
+  Widget build(BuildContext context) {
     // In a real app we'd fetch this from SharedPreferences
     final lastProject = MockData.defaultLastProject;
 
-    return Container(
-      width: double.infinity,
-      decoration: AppTheme.glassBoxDecoration,
-      padding: const EdgeInsets.all(24),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _isHovered = true),
+      onTapUp: (_) => setState(() => _isHovered = false),
+      onTapCancel: () => setState(() => _isHovered = false),
+      onTap: () {
+        // Navigate to production
+      },
+      child: AnimatedScale(
+        scale: _isHovered ? 0.97 : 1.0,
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeInOut,
+        child: GlassContainer(
+          width: double.infinity,
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Text(
+                    'Last Project',
+                    style: GoogleFonts.inter(
+                      fontSize: 14,
+                      fontWeight: FontWeight.w600,
+                      color: AppTheme.sageGreen,
+                      letterSpacing: 0.5,
+                    ),
+                  ),
+                  Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 4,
+                    ),
+                    decoration: BoxDecoration(
+                      color: AppTheme.cream,
+                      borderRadius: BorderRadius.circular(12),
+                    ),
+                    child: Text(
+                      '${lastProject.efficiencyScore}% Efficiency',
+                      style: GoogleFonts.inter(
+                        fontSize: 12,
+                        fontWeight: FontWeight.w700,
+                        color: AppTheme.espresso,
+                      ),
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(height: 16),
               Text(
-                'Last Project',
-                style: TextStyle(
-                  fontFamily: '.SF Pro Display',
-                  fontSize: 14,
-                  fontWeight: FontWeight.w600,
-                  color: AppTheme.steelBlue,
-                  letterSpacing: 0.5,
+                lastProject.title,
+                style: GoogleFonts.inter(
+                  fontSize: 24,
+                  fontWeight: FontWeight.w700,
+                  color: AppTheme.espresso,
+                  letterSpacing: -0.5,
                 ),
               ),
-              Container(
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 10,
-                  vertical: 4,
+              const SizedBox(height: 8),
+              Text(
+                '${lastProject.workspaceType} • ${lastProject.designStyle}',
+                style: GoogleFonts.inter(
+                  fontSize: 15,
+                  color: AppTheme.mochaBrown.withValues(alpha: 0.8),
                 ),
-                decoration: BoxDecoration(
-                  color: AppTheme.pearlWhite,
-                  borderRadius: BorderRadius.circular(12),
-                ),
-                child: Text(
-                  '${lastProject.efficiencyScore}% Efficiency',
-                  style: TextStyle(
-                    fontFamily: '.SF Pro Display',
-                    fontSize: 12,
-                    fontWeight: FontWeight.w700,
-                    color: AppTheme.deepCharcoal,
+              ),
+              const SizedBox(height: 24),
+              SizedBox(
+                width: double.infinity,
+                child: CupertinoButton(
+                  color: AppTheme.espresso,
+                  borderRadius: BorderRadius.circular(16),
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                  onPressed: () {
+                    // Navigate to production
+                  },
+                  child: Text(
+                    'Continue Designing',
+                    style: GoogleFonts.inter(
+                      fontWeight: FontWeight.w600,
+                      fontSize: 16,
+                      color: AppTheme.cream,
+                    ),
                   ),
                 ),
               ),
             ],
           ),
-          const SizedBox(height: 16),
-          Text(
-            lastProject.title,
-            style: TextStyle(
-              fontFamily: '.SF Pro Display',
-              fontSize: 24,
-              fontWeight: FontWeight.w700,
-              color: AppTheme.deepCharcoal,
-              letterSpacing: -0.5,
-            ),
-          ),
-          const SizedBox(height: 8),
-          Text(
-            '${lastProject.workspaceType} • ${lastProject.designStyle}',
-            style: TextStyle(
-              fontFamily: '.SF Pro Display',
-              fontSize: 15,
-              color: AppTheme.slateGray.withValues(alpha: 0.8),
-            ),
-          ),
-          const SizedBox(height: 24),
-          SizedBox(
-            width: double.infinity,
-            child: CupertinoButton(
-              color: AppTheme.deepCharcoal,
-              borderRadius: BorderRadius.circular(16),
-              padding: const EdgeInsets.symmetric(vertical: 16),
-              onPressed: () {
-                // Navigate to production
-              },
-              child: const Text(
-                'Continue Designing',
-                style: TextStyle(
-                  fontFamily: '.SF Pro Display',
-                  fontWeight: FontWeight.w600,
-                  fontSize: 16,
-                  color: AppTheme.pearlWhite,
-                ),
-              ),
-            ),
-          ),
-        ],
+        ),
       ),
     );
   }
@@ -181,17 +195,18 @@ class _QuickActionsRow extends StatelessWidget {
                 children: [
                   Icon(
                     CupertinoIcons.add_circled,
-                    color: AppTheme.steelBlue,
+                    color: AppTheme.sageGreen,
                     size: 20,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    'New Workspace',
-                    style: TextStyle(
-                      fontFamily: '.SF Pro Display',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.deepCharcoal,
+                  Expanded(
+                    child: Text(
+                      'New Workspace',
+                      style: GoogleFonts.inter(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.espresso,
+                      ),
                     ),
                   ),
                 ],
@@ -214,17 +229,18 @@ class _QuickActionsRow extends StatelessWidget {
                 children: [
                   Icon(
                     CupertinoIcons.time,
-                    color: AppTheme.slateGray,
+                    color: AppTheme.mochaBrown,
                     size: 20,
                   ),
                   const SizedBox(width: 8),
-                  Text(
-                    'Browse History',
-                    style: TextStyle(
-                      fontFamily: '.SF Pro Display',
-                      fontSize: 14,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.deepCharcoal,
+                  Expanded(
+                    child: Text(
+                      'Browse History',
+                      style: GoogleFonts.inter(
+                        fontSize: 14,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.espresso,
+                      ),
                     ),
                   ),
                 ],
@@ -265,80 +281,90 @@ class _InspirationCarousel extends StatelessWidget {
   }
 }
 
-class _InspirationCard extends StatelessWidget {
+class _InspirationCard extends StatefulWidget {
   final WorkspaceDesign preset;
 
   const _InspirationCard({required this.preset});
 
   @override
+  State<_InspirationCard> createState() => _InspirationCardState();
+}
+
+class _InspirationCardState extends State<_InspirationCard> {
+  bool _isHovered = false;
+
+  @override
   Widget build(BuildContext context) {
-    return CupertinoButton(
-      padding: EdgeInsets.zero,
-      onPressed: () {
+    return GestureDetector(
+      onTapDown: (_) => setState(() => _isHovered = true),
+      onTapUp: (_) => setState(() => _isHovered = false),
+      onTapCancel: () => setState(() => _isHovered = false),
+      onTap: () {
         // Open preset in production
       },
-      child: Container(
-        width: 160,
-        decoration: AppTheme.graphiteBoxDecoration,
-        clipBehavior: Clip.antiAlias,
-        child: Stack(
-          fit: StackFit.expand,
-          children: [
-            // Placeholder for image
-            Container(
-              color: AppTheme.slateGray.withValues(alpha: 0.1),
-              child: Center(
-                child: Icon(
-                  CupertinoIcons.photo,
-                  size: 40,
-                  color: AppTheme.slateGray.withValues(alpha: 0.3),
+      child: AnimatedScale(
+        scale: _isHovered ? 0.95 : 1.0,
+        duration: const Duration(milliseconds: 150),
+        curve: Curves.easeInOut,
+        child: GlassContainer(
+          width: 160,
+          child: Stack(
+            fit: StackFit.expand,
+            children: [
+              // Placeholder for image
+              Container(
+                color: AppTheme.mochaBrown.withValues(alpha: 0.1),
+                child: Center(
+                  child: Icon(
+                    CupertinoIcons.photo,
+                    size: 40,
+                    color: AppTheme.mochaBrown.withValues(alpha: 0.3),
+                  ),
                 ),
               ),
-            ),
-            // Gradient overlay
-            Container(
-              decoration: BoxDecoration(
-                gradient: LinearGradient(
-                  begin: Alignment.topCenter,
-                  end: Alignment.bottomCenter,
-                  colors: [Color(0x00000000), Color(0x99000000)],
+              // Gradient overlay
+              Container(
+                decoration: const BoxDecoration(
+                  gradient: LinearGradient(
+                    begin: Alignment.topCenter,
+                    end: Alignment.bottomCenter,
+                    colors: [Color(0x00000000), Color(0x99000000)],
+                  ),
                 ),
               ),
-            ),
-            // Content
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.end,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    preset.title,
-                    style: const TextStyle(
-                      fontFamily: '.SF Pro Display',
-                      fontSize: 15,
-                      fontWeight: FontWeight.w600,
-                      color: AppTheme.pearlWhite,
-                      height: 1.2,
+              // Content
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.preset.title,
+                      style: GoogleFonts.inter(
+                        fontSize: 15,
+                        fontWeight: FontWeight.w600,
+                        color: AppTheme.cream,
+                        height: 1.2,
+                      ),
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                  const SizedBox(height: 4),
-                  Text(
-                    preset.designStyle,
-                    style: TextStyle(
-                      fontFamily: '.SF Pro Display',
-                      fontSize: 12,
-                      color: AppTheme.pearlWhite.withValues(alpha: 0.7),
+                    const SizedBox(height: 4),
+                    Text(
+                      widget.preset.designStyle,
+                      style: GoogleFonts.inter(
+                        fontSize: 12,
+                        color: AppTheme.cream.withValues(alpha: 0.7),
+                      ),
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
                     ),
-                    maxLines: 1,
-                    overflow: TextOverflow.ellipsis,
-                  ),
-                ],
+                  ],
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
